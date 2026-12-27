@@ -1,6 +1,9 @@
 FROM alpine:3.25
 
-RUN apk add --no-cache \
+# The base image can lag behind the Alpine repositories: upgrade its packages
+# to get security fixes without waiting for a new alpine image.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
     msmtp \
     tzdata
 
